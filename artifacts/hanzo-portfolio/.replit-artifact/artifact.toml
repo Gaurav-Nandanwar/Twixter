@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "Hanzo Portfolio"
+version = "1.0.0"
+id = "artifacts/hanzo-portfolio"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22728
+
+[services.development]
+run = "pnpm --filter @workspace/hanzo-portfolio run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/hanzo-portfolio", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/hanzo-portfolio/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22728"
+BASE_PATH = "/"

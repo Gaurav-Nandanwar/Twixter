@@ -1,0 +1,175 @@
+@import url('https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap');
+
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-card-border: hsl(var(--card-border));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-popover-border: hsl(var(--popover-border));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-primary-border: var(--primary-border);
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-secondary-border: var(--secondary-border);
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-muted-border: var(--muted-border);
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-accent-border: var(--accent-border);
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-destructive-border: var(--destructive-border);
+
+  --font-sans: var(--app-font-sans);
+  --font-serif: var(--app-font-serif);
+  --font-mono: var(--app-font-mono);
+
+  --radius-sm: 6px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 40px;
+}
+
+:root {
+  --background: 0 0% 85%; /* #d9d9d9 */
+  --foreground: 0 0% 0%;  /* #000000 */
+  --border: 0 0% 0%;      /* Black border for some elements, or muted */
+  --input: 0 0% 0%;
+  --ring: 13 100% 50%;    /* #ff3700 */
+
+  --card: 0 0% 100%;      /* #ffffff */
+  --card-foreground: 0 0% 0%;
+  --card-border: 0 0% 100%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 0%;
+  --popover-border: 0 0% 100%;
+
+  --primary: 0 0% 0%;     /* #000000 */
+  --primary-foreground: 0 0% 100%; /* #ffffff */
+  --primary-border: 0 0% 0%;
+
+  --secondary: 0 0% 100%; /* #ffffff */
+  --secondary-foreground: 0 0% 0%;
+  --secondary-border: 0 0% 100%;
+
+  --muted: 0 0% 17%;      /* #2b2b2b */
+  --muted-foreground: 0 0% 100%;
+  --muted-border: 0 0% 17%;
+
+  --accent: 13 100% 50%;  /* #ff3700 */
+  --accent-foreground: 0 0% 0%;
+  --accent-border: 13 100% 50%;
+
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --destructive-border: 0 84% 60%;
+
+  --app-font-sans: 'Inter', sans-serif;
+  --app-font-serif: 'Instrument Serif', serif;
+  --app-font-mono: 'Fragment Mono', monospace;
+  
+  --radius: 24px;
+}
+
+.dark {
+  --background: 0 0% 85%;
+  --foreground: 0 0% 0%;
+  --border: 0 0% 0%;
+  --input: 0 0% 0%;
+  --ring: 13 100% 50%;
+  
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 0%;
+  --card-border: 0 0% 100%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 0%;
+  --popover-border: 0 0% 100%;
+
+  --primary: 0 0% 0%;
+  --primary-foreground: 0 0% 100%;
+  --primary-border: 0 0% 0%;
+
+  --secondary: 0 0% 100%;
+  --secondary-foreground: 0 0% 0%;
+  --secondary-border: 0 0% 100%;
+
+  --muted: 0 0% 17%;
+  --muted-foreground: 0 0% 100%;
+  --muted-border: 0 0% 17%;
+
+  --accent: 13 100% 50%;
+  --accent-foreground: 0 0% 0%;
+  --accent-border: 13 100% 50%;
+
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --destructive-border: 0 84% 60%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+  ::selection {
+    background-color: hsl(var(--accent));
+    color: hsl(var(--foreground));
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .card-shadow {
+    box-shadow: 0 0 0 8px rgba(255,255,255,0.25), 12px 16px 16px rgba(0,0,0,0.1);
+  }
+  .elevated-shadow {
+    box-shadow: 0 24px 48px -12px rgba(0,0,0,0.18), 0 0 0 8px rgba(255,255,255,0.25);
+  }
+  .button-shadow {
+    box-shadow: inset 0 -16px 48px rgb(0,0,0), 0 0 0 4px rgba(255,255,255,0.15);
+  }
+  .noise-overlay {
+    background-repeat: repeat;
+    opacity: 0.06;
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+  }
+  .hero-gradient {
+    background: linear-gradient(45deg, #ffffff 0%, #d9d9d9 40%, #ffffff 60%, #d9d9d9 100%);
+  }
+  .fade-bottom {
+    mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+  }
+  .ticker-mask {
+    mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+  }
+}

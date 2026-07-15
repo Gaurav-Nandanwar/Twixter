@@ -1,0 +1,763 @@
+Hanzo Portfolio — Complete Implementation Report
+Reference: https://gleaming-hands-889796.framer.app/
+Template: Hanzo — a Design Craftsman's Portfolio Template
+Platform: Framer (published Jul 15, 2026)
+Type: Single-page agency/portfolio landing page with CMS-backed project data
+
+1. Website Structure
+Single-page scroll layout with anchor-linked sections. No traditional multi-page routing on the homepage; project detail pages exist at /work/[slug].
+
+Page
+├── Global Announcement Badge (fixed/floating)
+├── Sticky Navigation
+├── #hero
+├── #about + #intro (combined intro block)
+├── #process + #process-cards
+├── Testimonials Slideshow
+├── #work (full-viewport case study showcase)
+├── #about-1 + #experience (bio + timeline)
+├── #pricing
+├── #faq
+├── #cta
+└── Footer (+ Framer badge)
+Sub-pages (linked):
+
+./work/strida
+./work/bravo
+./work/nitro
+./work/fargo
+2. Every Section in Order
+#	Section ID	Label	Content
+1
+—
+Announcement
+"Booking Open — 2 Spots Left" pill badge
+2
+—
+Navigation
+Logo, Work, Process, Pricing, FAQ, CTA button, mobile menu
+3
+#hero
+Hero
+Split headline, subcopy, CTAs, decorative floating cards, logo ticker
+4
+#about / #intro
+Hello!
+Value prop, service tags (Strategy, UI/UX, Prototyping, etc.)
+5
+#process
+Our Process, Explained
+"Here's how it works" + 3 step cards
+6
+—
+Testimonials
+Auto-slideshow with Sophie Lemaire, Milan Bakker quotes
+7
+#work
+Our Projects
+"Recent Case Studies" — 4 CMS project cards (Strida, Bravo, Nitro, Fargo)
+8
+#about-1
+Our Projects (bio)
+"Pushing boundaries since 2011" + Joris van Dijk bio
+9
+#experience
+—
+Career timeline (Hanzo Co. 2011→Now, Google, PayPal, Meta)
+10
+#pricing
+Pricing
+"Fixed Price, Zero Limits" — Monthly/Custom tabs, $7,500/mo
+11
+—
+Testimonial
+Helena Moreau quote + benefits grid
+12
+#faq
+FAQ
+7 accordion items + discovery call CTA
+13
+#cta
+Let's Connect
+"2 spots available", intro call button, email
+14
+—
+Footer
+© Hanzo Studio 2025, social links, Framer remix badge
+3. Component Hierarchy
+App
+├── LenisSmoothScroll (wrapper)
+├── AnnouncementBadge (Tag)
+├── Navbar [sticky]
+│   ├── Wordmark/Logo
+│   ├── NavLinks (Work, Process, Pricing, FAQ)
+│   ├── PrimaryButton ("Choose your plan")
+│   └── MobileMenu
+│       ├── MenuIcon (hamburger → X)
+│       ├── Backdrop
+│       └── MenuPanel (full-screen overlay)
+│
+├── HeroSection
+│   ├── GradientBackground (45deg mesh)
+│   ├── NoiseOverlay (opacity 0.1, repeat tile)
+│   ├── DecorativeCards[] (rotated, animated on load)
+│   ├── HeroContent
+│   │   ├── SplitHeadline (character-level spans)
+│   │   ├── Subcopy
+│   │   └── ButtonGroup (Primary + Secondary)
+│   ├── LogoTicker (infinite horizontal scroll)
+│   └── TrustedByLabel
+│
+├── IntroSection
+│   ├── SectionLabel (h4, "Hello!")
+│   ├── BodyCopy
+│   └── ServiceTags[] (Tag component)
+│
+├── ProcessSection
+│   ├── SectionHeader (label + h2)
+│   └── ProcessCards[] (×3)
+│       ├── StepNumber
+│       ├── Title (h3)
+│       └── Description
+│
+├── TestimonialSlideshow
+│   ├── Slides[] (auto-advancing)
+│   │   ├── Quote (Instrument Serif italic)
+│   │   ├── AuthorName
+│   │   └── AuthorRole
+│   └── NavigationDots/Controls
+│
+├── WorkSection (min-height: 100vh)
+│   ├── SectionHeader
+│   └── ProjectCards[] (CMS-driven, scroll-linked)
+│       ├── ImageContainer (aspect-ratio locked)
+│       ├── ProjectTitle
+│       ├── CategoryTags
+│       └── Link → /work/[slug]
+│
+├── BioSection
+│   ├── PortraitImage
+│   ├── BioText (Instrument Serif italic, h4)
+│   └── ExperienceTimeline
+│       └── TimelineItem[] (role, company, dates)
+│
+├── PricingSection
+│   ├── SectionHeader
+│   ├── TabToggle (Monthly | Custom)
+│   ├── PricingCard
+│   │   ├── Price ($7,500/mo)
+│   │   ├── AvailabilityBadge
+│   │   ├── CTAButton
+│   │   └── FeaturesList[]
+│   └── SecondaryTestimonial + BenefitsGrid
+│
+├── FAQSection
+│   ├── SectionHeader
+│   ├── AccordionItems[] (×7)
+│   │   ├── Question (clickable row)
+│   │   └── Answer (expandable)
+│   └── CTARow (discovery call + email)
+│
+├── CTASection
+│   ├── AvailabilityBadge
+│   ├── Headline (h1, "Let's Connect")
+│   ├── Subcopy
+│   └── PrimaryButton
+│
+└── Footer
+    ├── Copyright
+    ├── SocialLinks[] (LinkedIn, Instagram, X)
+    └── FramerBadge
+4. Layout System
+Model: Flexbox-first (Framer's default), with CSS Grid in the benefits/features area
+Page container: width: 1440px (desktop), centered, flex-direction: column
+Alignment: place-content: center flex-start, align-items: center
+Section widths: Full bleed within 1440px canvas; inner content constrained with horizontal padding
+Horizontal padding: 112px (desktop), 48px (tablet), 16–24px (mobile)
+Vertical section padding: 80px–180px depending on section (hero/CTA use larger values)
+Content max-widths: ~960px–1000px for text blocks; cards have fixed widths (384px testimonials, 512px pricing toggle)
+Aspect ratios: Enforced on images via aspect-ratio (e.g., 1.333, 2.5, 1.833)
+Positioning: Mix of relative, absolute (decorative elements), sticky (nav), fixed (badge)
+5. Grid System
+No traditional 12-column grid. Uses:
+
+Pattern	Usage
+Flex column stacks
+Primary section layout
+Flex row wraps
+Tags, buttons, nav items
+2-column CSS Grid
+Benefits/features area (grid-template-columns: repeat(2, minmax(50px, 1fr)), gap: 60px)
+Fixed-width cards in flex
+Process steps, testimonials, project cards
+Full-viewport sections
+Work showcase (min-height: calc(100vh * 1))
+6. Typography
+Role	Preset ID	Font	Size (Desktop)	Weight	Line Height	Letter Spacing
+Hero H1
+wd4756
+Inter Display
+80px
+400
+1.15em
+-0.06em
+Section H2
+1wsib10
+Inter Display
+56px
+400
+1.15em
+-0.04em
+Card H3
+1ytb7ki
+Inter Display
+32px
+400
+1.2em
+-0.02em
+Section H4 / Label
+1ihf1r3
+Inter Display
+18px
+400
+1.4em
+0
+Body / Button
+21ogod
+Inter Display
+16px
+400
+1.5em
+0
+Small label
+87dgnc
+Inter Display
+12px
+400
+1.4em
+0
+Serif accent
+10ljhlf
+Instrument Serif
+24px
+400 italic
+1.2em
+0
+Mono tag
+1h7sinm
+Fragment Mono
+13px
+400
+—
+0
+Quote H2
+zqfxam
+Inter Display
+20px
+400
+1.4em
+0
+OpenType features on H1: "ss01" on, "dlig" on (stylistic alternates + discretionary ligatures)
+
+Text wrapping: text-wrap: balance on headings and card text
+
+7. Fonts
+Font	Source	Usage
+Inter Display
+Framer CDN (subset woff2)
+All headings, body, buttons, nav
+Inter
+Framer CDN
+Fallback / secondary text
+Instrument Serif
+Google Fonts (normal + italic 400)
+Hero accent words ("Design", "Solid Startups"), quotes, bio
+Fragment Mono
+Google Fonts (400)
+Tags, labels, code-style badges
+Lanecar Headline
+Framer CDN (custom woff2)
+Decorative/display (limited use)
+Loading: font-display: swap on all faces; unicode-range subsetting for performance
+
+8. Colors
+Token	Value	Usage
+--token-aa303802
+#d9d9d9
+Page background
+--token-00af65c3
+#000000
+Primary text
+--token-cd9f24d5
+#ffffff
+Cards, buttons, surfaces
+--token-d85c55a4
+#2b2b2b
+Dark surfaces, gradients
+--token-c53eeb35
+#ff3700
+Accent / selection highlight
+--token-5f1a8a04
+rgb(255, 94, 0)
+Orange accent variant
+--token-cecefbc2
+rgba(0,0,0,0.5)
+Muted text, gradient stops
+--token-547b5c15
+rgba(255,255,255,0.5)
+Light overlay
+--token-ec04a600
+rgba(0,0,0,0.25)
+Subtle overlays
+--token-722f1562
+rgba(255,255,255,0.75)
+Light text on dark
+--token-934ab914
+rgba(0,0,0,0.1)
+Card shadows, borders
+--token-f0c1b03e
+rgba(255,255,255,0.3)
+Glass effects
+Selection: Background #ff3700, text #000
+
+Link color: #0099ff (Framer default blue, used sparingly)
+
+9. Gradients
+Type	Definition	Usage
+Hero mesh
+45deg multi-stop: white → #d9d9d9 → white (12+ stops)
+Hero background
+Fade-to-dark
+linear-gradient(180deg, #2b2b2b 0%, transparent 100%)
+Card overlays
+Horizontal fade
+linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.5) 100%)
+Image edge fades
+Ticker mask
+linear-gradient(90deg, transparent → black → transparent)
+Logo marquee edge fade
+CTA vignette
+linear-gradient(180deg, transparent 65%, black 100%)
+Bottom fade on images
+Bio gradient
+225deg white → #d9d9d9
+About section background
+10. Shadows
+Shadow	Value	Usage
+Card (primary)
+0 0 0 8px rgba(255,255,255,0.25), 12px 16px 16px rgba(0,0,0,0.1)
+White cards (used ~22×)
+Elevated card
+Multi-layer: 0.6px→24px spread with decreasing opacity
+Pricing card, hero cards
+Black CTA
+inset 0 -16px 48px rgb(0,0,0) + outer multi-layer
+Dark primary button
+Small elevation
+0 0.48px 1.25px -1.25px rgba(0,0,0,0.29), ...
+Subtle card lift
+Focus ring
+0 0 0 8px rgba(255,255,255,0.25)
+Button focus state
+No drop shadows on nav; relies on backdrop blur instead.
+
+11. Border Radius
+Value	Usage
+6px
+Tags, code badges, small pills
+16px
+Medium cards
+24px
+Standard cards, buttons
+33–40px
+Large cards, pricing card
+123–509px
+Pills, circular badges, announcement tag
+inherit
+Nested elements following parent radius
+12. Icons
+Format: Inline SVG + SVG mask images from Framer CDN
+Known SVGs: 6 unique icons (social, menu, arrow, plus/minus for FAQ)
+Menu icon: Animated hamburger → X (two 16×1px bars, transform on toggle)
+FAQ toggle: 18×18px container, expands to 20×20px on hover
+Social icons: LinkedIn, Instagram, X/Twitter — 39×39px hit area, opacity 0.5 default → 1 on hover
+Arrow on buttons: 20px wide, slides right on hover (right: -40px → visible)
+Implementation: SVG masks with -webkit-mask for icon shapes
+13. Images
+Asset	Dimensions	Usage
+Project thumbnails
+1600×1200, 1920×1439, 1280×960
+Case study cards
+Portrait
+400×300
+Bio section
+Noise texture
+256×256 PNG (repeat)
+Global grain overlay at 4–10% opacity
+Client logos
+SVG
+Ticker marquee
+Favicon
+Light/dark variants
+Browser tab
+Responsive images: Framer srcSet with scale-down-to=512,1024 breakpoints
+Object fit: Cover within aspect-ratio containers
+Lazy loading: Native + Framer hydration
+
+14. Cards
+Process Card
+White background, border-radius: 24px, card shadow
+Step number (large, Inter Display)
+Title + description stack
+padding: 32px, fixed width ~360px
+Testimonial Card
+384×454px, white, border-radius: 24px, shadow
+Quote in Instrument Serif italic
+Author name + role at bottom
+padding: 32px
+Project Card (Work)
+Full-viewport height section per project
+Image with gradient overlay
+Title + category tags
+Scroll-linked Y transform (translateY(128px) → 0)
+Links to /work/[slug]
+Pricing Card
+White, border-radius: 40px, elevated shadow
+Tab toggle above (Monthly/Custom)
+Price display: $7,500 /mo
+Feature checklist
+Black CTA button with inset shadow
+Decorative Hero Cards
+Small rotated images (-13deg to +6deg)
+Animated on load with spring-like easing
+Positioned absolute around headline
+15. Buttons
+Primary (Black CTA)
+Background: #000 (or #2b2b2b)
+Text: white, Inter Display 16px
+Padding: 12px 20px 12px 24px
+Border-radius: 24px (pill)
+Gap: 8px (text + arrow icon)
+Shadow: inset + multi-layer outer
+Hover: Arrow icon slides in from right (right: -40px → visible)
+Secondary (White/Outline)
+White background, 1px border
+Same padding/radius as primary
+Hover: Subtle background shift
+Social (Variant 4/5)
+39×39px square/circle
+Border-bottom variant with 1px border
+Icon opacity: 0.5 → 1.0 on hover
+padding: 12px
+Tag/Badge Button
+Fragment Mono 13px
+Background: rgba(0,0,0,0.1)
+Border-radius: 6px
+Padding: 4px 12px
+16. Forms
+No traditional form inputs on the homepage.
+
+CTAs link externally:
+Lemon Squeezy checkout: https://stfn.lemonsqueezy.com/buy/...
+Email: mailto:joris@hanzo.com
+Discovery call: external booking link
+FAQ section uses accordion (not form)
+Pricing tab toggle is the only interactive "form-like" control
+17. Navigation Behavior
+Position: sticky, top: 0, z-index: 2–8
+Width: 839px nav bar centered in 1440px canvas
+Links: Work (./#work), Process, Pricing, FAQ (anchor scroll)
+Scroll offset: scroll-margin-top: 80px on sections
+Smooth scroll: Lenis @1.2.4-dev.1 with overscrollBehavior: none
+Mobile (< 810px):
+Hamburger menu icon (animated bars)
+Full-screen overlay with Backdrop (blur)
+Menu panel slides in (Variant states: Closed → Open)
+Menu component: framer-MG7f0
+CTA in nav: "Choose your plan" primary button
+Active state: data-framer-page-link-current="true" on current page link
+18. Footer
+Minimal single-row layout
+Left: © Hanzo Studio, 2025
+Center/Right: Social links (LinkedIn, Instagram, X)
+Bottom: Framer "Remix for free" badge (fixed position, z-index: calc(infinity))
+No multi-column footer grid
+Background: inherits page #d9d9d9
+Padding: 24px–56px vertical
+19. Responsive Breakpoints
+Name	Media Query	Canvas Width	Key Changes
+Desktop
+min-width: 1440px
+1440px
+Full layout, 80px H1, 112px padding
+Tablet
+810px – 1439.98px
+810px
+48px padding, some font reductions
+Mobile
+max-width: 809.98px
+390px
+44px H1, hamburger menu, stacked cards, 16–24px padding
+Additional sub-breakpoints for typography:
+
+max-width: 1199px → H2: 56px
+max-width: 1023px → H3: 32px
+max-width: 809px → H4: 18px, H1: 44px, H2: 44px, H3: 28px
+20. Hover Effects
+Element	Effect
+Primary button
+Arrow icon slides in from right; will-change: transform
+Social icons
+Opacity 0.5 → 1.0; icon container reposition
+Nav links
+Color transition 0.3s, cubic-bezier(0.44, 0, 0.56, 1)
+FAQ row
+Expand/collapse with width/height transition
+Project cards
+Subtle scale/translate (scroll-driven, not hover)
+Pricing tab
+Background swap between Monthly/Custom
+Cards
+No explicit hover lift; static shadow
+21. Scroll Animations
+Element	Trigger	Animation
+Benefits grid (26y88a)
+Scroll into view
+translateY(128px) → 0, opacity 0 → 1
+Work project cards
+Scroll progress
+translateY(128px) / translateY(-47px) parallax
+Section content
+Viewport entry
+Fade-up (standard appear)
+Decorative hero cards
+Page load only
+Not scroll-linked
+Scroll behavior: Lenis smooth scroll with native scroll disabled (scrollBehavior: none on body)
+
+22. Framer Motion Equivalents
+All animations use Framer Motion (bundled in Framer runtime). React equivalents:
+
+// Page load appear (nav)
+motion.div({
+  initial: { opacity: 0.001, y: -48 },
+  animate: { opacity: 1, y: 0 },
+  transition: { delay: 1, duration: 1, ease: [0.44, 0, 0.56, 1] }
+})
+// Hero decorative cards
+motion.div({
+  initial: { opacity: 0.001, x: -9, y: -43, rotate: -13 },
+  animate: { opacity: 1, x: 0, y: 0, rotate: -2 },
+  transition: { duration: 1, ease: [0.44, 0, 0.56, 1] }
+})
+// Section fade-up (scroll)
+motion.div({
+  initial: { opacity: 0.001, y: 128 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true },
+  transition: { duration: 1, ease: [0.44, 0, 0.56, 1] }
+})
+// Staggered grid items
+motion.div({
+  initial: { opacity: 0.001 },
+  animate: { opacity: 1 },
+  transition: { delay: 0.6, duration: 1, ease: [0.44, 0, 0.56, 1] }
+})
+// FAQ accordion
+<AnimatePresence>
+  motion.div({ height: isOpen ? "auto" : 0, opacity: isOpen ? 1 : 0 })
+</AnimatePresence>
+// Button arrow hover
+motion.span({
+  whileHover: { x: 0, opacity: 1 },
+  initial: { x: 40, opacity: 0 }
+})
+23. Loading Animations
+Sequence on page load:
+
+Time	Element	Animation
+0ms
+Decorative cards
+Fade + rotate + translate (no delay)
+0ms
+Scroll-triggered grid
+Fade up from y:128 (immediate on view)
+600ms
+Logo ticker items
+Staggered fade-in (delay: 0.6s)
+600ms
+Process cards
+Staggered fade-in (delay: 0.6s)
+1000ms
+Navigation
+Fade down from y:-48 (delay: 1s)
+1000ms
+Hero text/content
+Fade in (delay: 1s)
+1000ms
+Bottom hero elements
+Fade up from y:48 (delay: 1s)
+Initial opacity always 0.001 (not 0) — Framer optimization to prevent flash
+No page-level loader/skeleton
+Images load progressively via srcSet
+24. Sticky Elements
+Element	Position	Top	Z-Index
+Navigation
+sticky
+0
+2–8
+Announcement badge
+Fixed/absolute near top
+~24px
+1
+Framer badge
+Fixed bottom-right
+auto
+infinity
+25. Parallax Effects
+Work section project cards: Y-axis translate tied to scroll progress (translateY(128px) initial offset)
+Hero decorative cards: Static after load animation (not scroll-parallax)
+Background gradients: Static (not animated parallax)
+Implementation: Framer scroll transform effects with will-change: transform
+26. Background Animations
+Effect	Type	Details
+Noise grain
+Static overlay
+256×256 PNG repeated, opacity 0.04–0.1
+Gradient mesh
+Static
+45deg multi-stop gradient on hero
+Logo ticker
+Infinite CSS/JS scroll
+Horizontal marquee of client logos
+Testimonial slideshow
+Auto-advance timer
+Crossfade/slide between quotes
+No CSS @keyframes
+—
+All animation via Framer Motion JS
+27. Transition Timings
+Property	Duration	Delay
+Appear animations
+1s
+0s, 0.6s, or 1s
+Color transitions
+0.3s
+0s
+FAQ expand/collapse
+~0.3–0.5s (estimated)
+0s
+Button hover arrow
+Instant transform
+0s
+Slideshow advance
+~4–5s interval (estimated)
+—
+Lenis smooth scroll
+Continuous lerp
+—
+28. Animation Easing
+Easing	Usage
+cubic-bezier(0.44, 0, 0.56, 1)
+All appear/load animations (custom ease-in-out)
+cubic-bezier(0.44, 0, 0.56, 1)
+Nav link color transitions
+Lenis default
+Smooth scroll deceleration
+Linear
+Logo ticker marquee
+This is close to but not identical to ease-in-out. In Framer Motion: ease: [0.44, 0, 0.56, 1]
+
+29. Motion Sequence
+Page Load
+  ├── [0ms] Hero decorative cards animate in (rotate + translate + fade)
+  ├── [0ms] First visible section elements fade up
+  ├── [600ms] Staggered card/grid items fade in
+  ├── [1000ms] Navigation slides down (y: -48 → 0)
+  ├── [1000ms] Hero headline/content fades in
+  └── [1000ms] Hero bottom elements fade up (y: 48 → 0)
+User Scroll
+  ├── Lenis smooth scroll active throughout
+  ├── Work cards parallax (Y transform tied to scroll)
+  ├── Benefits grid fades up on first view
+  └── Section headers animate on viewport entry
+User Interaction
+  ├── FAQ accordion expand/collapse
+  ├── Pricing tab switch (Monthly ↔ Custom)
+  ├── Testimonial slideshow auto-advance
+  ├── Mobile menu open/close (backdrop + panel)
+  └── Button hover arrow slide
+30. Accessibility Considerations
+Present:
+
+Semantic HTML: h1–h4, lang="en" on <html>
+tabindex="0" on interactive elements
+-webkit-user-select: none on buttons (prevents text selection)
+scroll-margin-top: 80px for anchor navigation
+Alt text on images (Framer auto-generated)
+Focusable links and buttons
+Gaps / Risks:
+
+Hero headline split into individual character spans — screen readers may read letter-by-letter
+No visible skip-to-content link
+FAQ accordion may lack aria-expanded / aria-controls (Framer default)
+Mobile menu may not trap focus
+Color contrast on #d9d9d9 background with muted text (rgba(0,0,0,0.5)) may fail WCAG AA
+Smooth scroll (Lenis) can conflict with prefers-reduced-motion
+Auto-advancing slideshow lacks pause control
+Social icons may lack accessible labels
+Orange selection color (#ff3700 bg, #000 text) — verify contrast
+Recommended fixes for rebuild:
+
+Add prefers-reduced-motion media query to disable Lenis + appear animations
+Use aria-hidden="true" on decorative character spans; provide sr-only full headline
+Add aria-expanded to FAQ items
+Add focus trap in mobile menu
+Provide slideshow pause button
+Add aria-label to social icon links
+Recommended Technology Stack
+Layer	Technology	Reason
+Framework
+Next.js 15 (App Router)
+SSG/SSR, routing for /work/[slug], image optimization
+Styling
+Tailwind CSS v4 + CSS variables
+Design token mapping, responsive utilities
+Animation
+Framer Motion 11
+Direct port of all appear/scroll/hover animations
+Smooth scroll
+Lenis 1.2
+Exact match to reference site
+Fonts
+next/font/google
+Instrument Serif, Fragment Mono; local Inter Display
+CMS
+Sanity / Contentful / JSON
+Project case studies, FAQ, testimonials
+Icons
+Lucide React or custom SVG
+Social, menu, arrow icons
+Images
+next/image
+Responsive srcSet, lazy loading, WebP
+Deployment
+Vercel
+Edge CDN, preview deploys
+Analytics
+Framer Events / Plausible
+Lightweight tracking
+Additional Libraries
+@studio-freight/lenis or lenis — smooth scroll
+embla-carousel-react — testimonial slideshow
+@radix-ui/react-accordion — accessible FAQ
+@radix-ui/react-tabs — pricing toggle
+Key Implementation Notes
+Map all 14 design tokens to CSS custom properties in :root
+Replicate the 45deg hero gradient mesh as a CSS background or SVG
+Hero headline requires character-split animation — use Framer Motion stagger on spans
+Logo ticker: CSS @keyframes translateX or Framer Motion infinite loop
+Work section needs scroll-linked transforms — use useScroll + useTransform from Framer Motion
+White card shadow is the most repeated visual pattern — create a utility class
+Noise overlay: single 256×256 PNG tiled at low opacity
+Navigation sticky with backdrop blur on scroll (optional enhancement)
