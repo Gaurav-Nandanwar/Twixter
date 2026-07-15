@@ -5,7 +5,12 @@ import { defineConfig } from 'vite';
 
 import runtimeErrorOverlay from '@replit/vite-plugin-runtime-error-modal';
 
-const rawPort = process.env.PORT;
+// On Replit, the managed workflow always injects PORT and BASE_PATH, so keep
+// those required there. Outside Replit (e.g. a plain local clone), fall back
+// to sensible defaults so `npm install && npm run dev` works out of the box.
+const isReplit = process.env.REPL_ID !== undefined;
+
+const rawPort = process.env.PORT ?? (isReplit ? undefined : '5173');
 
 if (!rawPort) {
   throw new Error(
@@ -19,7 +24,7 @@ if (Number.isNaN(port) || port <= 0) {
   throw new Error(`Invalid PORT value: "${rawPort}"`);
 }
 
-const basePath = process.env.BASE_PATH;
+const basePath = process.env.BASE_PATH ?? (isReplit ? undefined : '/');
 
 if (!basePath) {
   throw new Error(

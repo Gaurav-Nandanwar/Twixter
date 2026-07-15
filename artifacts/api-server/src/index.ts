@@ -1,7 +1,9 @@
 import app from "./app";
 import { logger } from "./lib/logger";
 
-const rawPort = process.env["PORT"];
+const rawPort =
+  process.env["PORT"] ??
+  (process.env["REPL_ID"] === undefined ? "8080" : undefined);
 
 if (!rawPort) {
   throw new Error(

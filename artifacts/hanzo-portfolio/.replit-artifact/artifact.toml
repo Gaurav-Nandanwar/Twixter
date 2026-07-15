@@ -11,10 +11,10 @@ paths = [ "/" ]
 localPort = 22728
 
 [services.development]
-run = "pnpm --filter @workspace/hanzo-portfolio run dev"
+run = "npm run dev --workspace=@workspace/hanzo-portfolio"
 
 [services.production]
-build = [ "pnpm", "--filter", "@workspace/hanzo-portfolio", "run", "build" ]
+build = [ "npm", "run", "build", "--workspace=@workspace/hanzo-portfolio" ]
 serve = "static"
 publicDir = "artifacts/hanzo-portfolio/dist/public"
 

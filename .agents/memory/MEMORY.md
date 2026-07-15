@@ -1,1 +1,2 @@
 - [Framer Motion + sticky positioning](framer-motion-sticky-freeze.md) — a motion component with `position: sticky` and an initial/animate transform can freeze forever at its initial (invisible) state.
+- [Converting a Replit pnpm-workspace monorepo to npm](pnpm-to-npm-workspace-migration.md) — full recipe: catalog:/workspace:* refs, artifact.toml dev commands, esbuild peer conflicts, REPL_ID env fallback.

@@ -1,24 +1,28 @@
-# [Project name]
+# Hanzo Portfolio
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A single-page portfolio/agency landing site for the fictional design consultancy "Hanzo Studio," built as a React + Vite web app (`artifacts/hanzo-portfolio`) inside an npm-workspaces monorepo.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
-- `pnpm run typecheck` — full typecheck across all packages
-- `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
+- `npm install` at the repo root — installs all workspace packages (this repo uses npm workspaces, not pnpm)
+- `npm run dev` at the repo root, or `npm run dev --workspace=@workspace/hanzo-portfolio` — run the portfolio site
+- `npm run dev --workspace=@workspace/api-server` — run the API server (only needed if a backend is added later)
+- `npm run typecheck` — full typecheck across all packages
+- `npm run build` — typecheck + build all packages
+- `npm run codegen --workspace=@workspace/api-spec` — regenerate API hooks and Zod schemas from the OpenAPI spec
+- `npm run push --workspace=@workspace/db` — push DB schema changes (dev only)
+- Required env: `DATABASE_URL` — Postgres connection string (only if a package uses the DB)
+- On Replit, `PORT`/`BASE_PATH` are injected automatically by the managed workflow. Outside Replit (e.g. a fresh clone in VS Code), the frontend Vite configs fall back to sensible local defaults so `npm install && npm run dev` works with no extra setup.
 
 ## Stack
 
-- pnpm workspaces, Node.js 24, TypeScript 5.9
-- API: Express 5
+- npm workspaces, Node.js 24, TypeScript 5.9
+- Frontend: React + Vite, Tailwind CSS v4, Framer Motion, Lenis smooth scroll
+- API: Express 5 (shared `api-server` artifact, unused by this site so far)
 - DB: PostgreSQL + Drizzle ORM
 - Validation: Zod (`zod/v4`), `drizzle-zod`
 - API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
+- Build: esbuild (CJS bundle) for the API, Vite for frontends
 
 ## Where things live
 
@@ -40,6 +44,10 @@ _Populate as you build — explicit user instructions worth remembering across s
 
 _Populate as you build — sharp edges, "always run X before Y" rules._
 
+## User preferences
+
+- Package management: this project was migrated from pnpm to npm workspaces at the user's request, so that cloning to GitHub/VS Code only requires `npm install` + `npm run dev` (no pnpm needed). Keep using npm-native syntax (`npm run <script> --workspace=<name>`) for all workspace commands, and avoid reintroducing pnpm-only syntax (`catalog:`, `workspace:*`, `--filter`).
+
 ## Pointers
 
-- See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details
+- See the `pnpm-workspace` skill for general workspace structure and TypeScript setup conventions — the doc examples still show pnpm commands, but the actual package manager in this repo is npm; translate `pnpm --filter @workspace/X run Y` to `npm run Y --workspace=@workspace/X`.
